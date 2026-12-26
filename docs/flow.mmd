@@ -1,0 +1,29 @@
+flowchart TD
+    A[Buka aplikasi] --> B{Kunci aplikasi}
+    B -->|PIN lokal| C[Verifikasi PIN]
+    B -->|Biometrik / PIN perangkat| D[Autentikasi sistem]
+    C -->|Berhasil| E[Room + SQLCipher]
+    D --> E
+    E --> F{Halaman}
+    F -->|Beranda| G[Status siklus dan catatan cepat]
+    F -->|Kalender| H[Pilih tanggal dan catat]
+    F -->|Tren| I[Tren dan perkiraan 3/6 bulan]
+    F -->|Lainnya| J[Ekspor, backup, pengingat, pengaturan]
+    G --> K[Mulai / selesai haid]
+    G --> L[Quick log satu ketukan]
+    H --> K
+    H --> L
+    J --> M[Ekspor teks / PDF via SAF]
+    J --> N[Backup / restore terenkripsi]
+    J --> O[Mode reversible dan pengingat lokal]
+    J --> P[Konfirmasi hapus semua data]
+    Q[Flex Mode] --> R[Panel atas: kalender / tren]
+    Q --> S[Panel bawah: status dan aksi pencatatan]
+    T[Widget Cover Screen] --> U[Buka aplikasi dan autentikasi]
+    U --> K
+    K --> V[(Room + SQLCipher lokal)]
+    L --> V
+    I --> V
+    M --> V
+    N --> V
+    P --> V
